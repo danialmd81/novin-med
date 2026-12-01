@@ -7,7 +7,6 @@
 *.bkp
 *.log
 
-.vscode/
 .qtcreator/
 build/
 build-*/
