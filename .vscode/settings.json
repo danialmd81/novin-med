@@ -1,7 +1,7 @@
 {
-  // "cmake.sourceDirectory": "/home/danial/Code/novin-med/projects/novin-sdk/novin-core",
+  "cmake.sourceDirectory": "/home/danial/Code/novin-med/projects/novin-sdk/novin-core"
   // "cmake.sourceDirectory": "/home/danial/Code/novin-med/projects/novin-sdk/novin-vision",
-  "cmake.sourceDirectory": "/home/danial/Code/novin-med/projects/novin-sdk/novin-ui"
+  // "cmake.sourceDirectory": "/home/danial/Code/novin-med/projects/novin-sdk/novin-ui"
   // "cmake.sourceDirectory": "/home/danial/Code/novin-med/projects/hightesla/hightesla"
   // "cmake.sourceDirectory": "/home/danial/Code/novin-med/projects/hightesla-chair/hightesla-chair"
   // "cmake.sourceDirectory": "/home/danial/Code/novin-med/projects/laserscanner/laserscanner"
