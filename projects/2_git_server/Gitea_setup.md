@@ -8,9 +8,9 @@ Below is a **clear breakdown from simplest → most flexible**.
 
 **Best choice for:**
 
-* Small → medium teams
-* Minimal complexity
-* Easy upgrades and backups
+- Small → medium teams
+- Minimal complexity
+- Easy upgrades and backups
 
 ### 🔹 What it is
 
@@ -18,15 +18,15 @@ Gitea is distributed as a **single static binary**.
 
 ### 🔹 Pros
 
-* Extremely simple
-* No containers needed
-* Low RAM/CPU usage
-* Easy to debug
-* Officially recommended by Gitea
+- Extremely simple
+- No containers needed
+- Low RAM/CPU usage
+- Easy to debug
+- Officially recommended by Gitea
 
 ### 🔹 Cons
 
-* You manage dependencies (DB, reverse proxy) yourself
+- You manage dependencies (DB, reverse proxy) yourself
 
 ### 🔧 Typical Stack
 
@@ -55,21 +55,21 @@ Use systemd for service management.
 
 **Best choice for:**
 
-* You already use Docker
-* Easy reproducibility
-* CI/CD-heavy environments
+- You already use Docker
+- Easy reproducibility
+- CI/CD-heavy environments
 
 ### 🔹 Pros
 
-* Very fast setup
-* Easy rollback
-* Clean isolation
+- Very fast setup
+- Easy rollback
+- Clean isolation
 
 ### 🔹 Cons
 
-* Docker overhead
-* Slightly more complex networking
-* Debugging sometimes harder
+- Docker overhead
+- Slightly more complex networking
+- Debugging sometimes harder
 
 ### 🔧 Typical Stack
 
@@ -99,20 +99,20 @@ services:
 
 **Best choice for:**
 
-* High availability
-* Large teams
-* Existing k8s infrastructure
+- High availability
+- Large teams
+- Existing k8s infrastructure
 
 ### 🔹 Pros
 
-* Scalable
-* HA-ready
-* Production-grade
+- Scalable
+- HA-ready
+- Production-grade
 
 ### 🔹 Cons
 
-* Complex
-* Overkill for small teams
+- Complex
+- Overkill for small teams
 
 ### 🔧 Install via Helm
 
@@ -127,25 +127,25 @@ helm install gitea gitea-charts/gitea
 
 **Best choice for:**
 
-* Strict distro integration
-* Managed updates via package manager
+- Strict distro integration
+- Managed updates via package manager
 
 ### 🔹 Supported distros
 
-* Arch Linux
-* Debian / Ubuntu
-* openSUSE
-* Fedora
+- Arch Linux
+- Debian / Ubuntu
+- openSUSE
+- Fedora
 
 ### 🔹 Pros
 
-* Native service files
-* Easy upgrades
+- Native service files
+- Easy upgrades
 
 ### 🔹 Cons
 
-* Often outdated versions
-* Slower updates
+- Often outdated versions
+- Slower updates
 
 ---
 
@@ -153,24 +153,24 @@ helm install gitea gitea-charts/gitea
 
 **Best choice for:**
 
-* Development
-* Custom patches
+- Development
+- Custom patches
 
 ### 🔹 Cons
 
-* Not recommended for production
-* Manual dependency management
+- Not recommended for production
+- Manual dependency management
 
 ---
 
 # 🔐 Databases You Can Use
 
-| DB              | Use Case                     |
-| --------------- | ---------------------------- |
-| SQLite          | Single user / test           |
+| DB              | Use Case                      |
+| --------------- | ----------------------------- |
+| SQLite          | Single user / test            |
 | PostgreSQL      | ⭐ Recommended for production |
-| MySQL / MariaDB | Also good                    |
-| MSSQL           | Enterprise                   |
+| MySQL / MariaDB | Also good                     |
+| MSSQL           | Enterprise                    |
 
 ---
 
@@ -198,11 +198,11 @@ systemd
 
 Why?
 
-* Simple
-* Fast
-* Production-ready
-* Easy backups
-* Easy CI runner integration
+- Simple
+- Fast
+- Production-ready
+- Easy backups
+- Easy CI runner integration
 
 ---
 
@@ -219,9 +219,9 @@ Why?
 
 If you want, tell me:
 
-* **Linux distro** (Ubuntu, Debian, openSUSE, etc.)
-* **Expected users/repos**
-* **Docker or not**
-* **Need CI/CD?**
+- **Linux distro** (Ubuntu, Debian, openSUSE, etc.)
+- **Expected users/repos**
+- **Docker or not**
+- **Need CI/CD?**
 
 I’ll give you a **step-by-step, copy-paste production setup** tailored exactly to your server.

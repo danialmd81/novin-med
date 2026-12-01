@@ -6,24 +6,24 @@ Got it — let’s explain **👥 Teams & Access Control in Gitea** using a **re
 
 Imagine this setup (very realistic):
 
-* You run a **self-hosted Gitea server**
-* Project: **AI Video Processing Platform**
-* Team size: **10 people**
+- You run a **self-hosted Gitea server**
+- Project: **AI Video Processing Platform**
+- Team size: **10 people**
 
 ### Roles
 
-* **You** → Admin / Tech Lead
-* **Backend team** (3 devs)
-* **Frontend team** (2 devs)
-* **DevOps team** (2 devs)
-* **Interns** (2 people)
+- **You** → Admin / Tech Lead
+- **Backend team** (3 devs)
+- **Frontend team** (2 devs)
+- **DevOps team** (2 devs)
+- **Interns** (2 people)
 
 You want:
 
-* Controlled access
-* No one pushing directly to `main`
-* Interns can’t break production
-* DevOps controls CI/CD & deployment
+- Controlled access
+- No one pushing directly to `main`
+- Interns can’t break production
+- DevOps controls CI/CD & deployment
 
 ---
 
@@ -39,9 +39,9 @@ Organizations → New Organization
 
 Why?
 
-* Organizations are **top-level containers**
-* Permissions are managed at org/team level
-* Much cleaner than per-user repo access
+- Organizations are **top-level containers**
+- Permissions are managed at org/team level
+- Much cleaner than per-user repo access
 
 ---
 
@@ -51,28 +51,28 @@ Inside `ai-platform` → **Teams**
 
 ### Team 1: Backend
 
-* Members: backend devs
-* Permission: **Write**
+- Members: backend devs
+- Permission: **Write**
 
 ### Team 2: Frontend
 
-* Members: frontend devs
-* Permission: **Write**
+- Members: frontend devs
+- Permission: **Write**
 
 ### Team 3: DevOps
 
-* Members: DevOps engineers
-* Permission: **Admin**
+- Members: DevOps engineers
+- Permission: **Admin**
 
 ### Team 4: Interns
 
-* Members: interns
-* Permission: **Read**
+- Members: interns
+- Permission: **Read**
 
 📌 This is already powerful:
 
-* You **never assign repo access to users directly**
-* You manage **teams**, not individuals
+- You **never assign repo access to users directly**
+- You manage **teams**, not individuals
 
 ---
 
@@ -104,37 +104,36 @@ Now the magic happens.
 
 ### What this means in practice
 
-* Backend devs:
+- Backend devs:
+  - Push branches
+  - Open PRs
 
-  * Push branches
-  * Open PRs
-* DevOps:
+- DevOps:
+  - Manage settings
+  - Configure CI/CD
 
-  * Manage settings
-  * Configure CI/CD
-* Frontend:
+- Frontend:
+  - Can review code
 
-  * Can review code
-* Interns:
-
-  * Can read code, learn, but **cannot push**
+- Interns:
+  - Can read code, learn, but **cannot push**
 
 ---
 
 ## Repository: `infra` (deployment & CI)
 
-| Team     | Access      |
-| -------- | ----------- |
-| DevOps   | Admin       |
-| Backend  | Read        |
+| Team     | Access       |
+| -------- | ------------ |
+| DevOps   | Admin        |
+| Backend  | Read         |
 | Frontend | ❌ No access |
 | Interns  | ❌ No access |
 
 🚨 This protects:
 
-* CI/CD secrets
-* Deployment scripts
-* SSH keys
+- CI/CD secrets
+- Deployment scripts
+- SSH keys
 
 ---
 
@@ -144,17 +143,17 @@ In `ai-backend` → **Settings → Branches**
 
 ### Branch protection rules
 
-* Protect `main`
-* ❌ No direct push
-* ✅ Pull Request required
-* ✅ At least 1 approval
-* ❌ Interns cannot approve
-* ❌ Force push disabled
+- Protect `main`
+- ❌ No direct push
+- ✅ Pull Request required
+- ✅ At least 1 approval
+- ❌ Interns cannot approve
+- ❌ Force push disabled
 
 ### Result
 
-* Even **admins** must use PRs
-* No accidental production breaks
+- Even **admins** must use PRs
+- No accidental production breaks
 
 ---
 
@@ -183,9 +182,9 @@ Gitea lets you define **secrets at multiple levels**:
 
 ### Example
 
-* `DEPLOY_SSH_KEY` stored as **Org Secret**
-* Only **DevOps team** can access deployment workflows
-* Intern PRs **cannot access secrets**
+- `DEPLOY_SSH_KEY` stored as **Org Secret**
+- Only **DevOps team** can access deployment workflows
+- Intern PRs **cannot access secrets**
 
 🚨 This is critical for security.
 
@@ -205,11 +204,11 @@ Gitea lets you define **secrets at multiple levels**:
 
 | Feature             | GitHub        | Gitea              |
 | ------------------- | ------------- | ------------------ |
-| Organizations       | ✅             | ✅                  |
-| Teams               | ✅             | ✅                  |
+| Organizations       | ✅            | ✅                 |
+| Teams               | ✅            | ✅                 |
 | Repo permissions    | Very granular | Simple & effective |
-| Branch protection   | ✅             | ✅                  |
-| Secret scoping      | ✅             | ✅                  |
+| Branch protection   | ✅            | ✅                 |
+| Secret scoping      | ✅            | ✅                 |
 | Enterprise overhead | High          | Low                |
 
 For **small–medium teams**, Gitea’s model is **more than enough**.
@@ -222,17 +221,17 @@ For **small–medium teams**, Gitea’s model is **more than enough**.
 👉 It’s **simple**, **predictable**, and **secure**
 👉 Perfect for:
 
-* Universities
-* Startups
-* Research labs
-* Internal company tools
+- Universities
+- Startups
+- Research labs
+- Internal company tools
 
 ---
 
 If you want, I can:
 
-* Map this example **exactly to your use case**
-* Design a **team + repo + CI policy** for you
-* Show **what interns vs DevOps see in the UI**
+- Map this example **exactly to your use case**
+- Design a **team + repo + CI policy** for you
+- Show **what interns vs DevOps see in the UI**
 
 Just tell me your **team structure**.
