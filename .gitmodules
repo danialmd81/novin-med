@@ -13,3 +13,6 @@
 [submodule "projects/hightesla-chair"]
 	path = projects/hightesla-chair
 	url = https://github.com/danialmd81/hightesla-chair.git
+[submodule "projects/qtquickdesigner-components"]
+	path = projects/qtquickdesigner-components
+	url = https://github.com/qt-labs/qtquickdesigner-components.git
