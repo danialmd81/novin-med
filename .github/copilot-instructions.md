@@ -203,7 +203,7 @@ Camera scripts under `laserscanner/tests/camera/` require real devices and docum
 
 ### C++ and Qt
 
-- Use C++17 and existing Qt patterns: `QObject`, signals/slots, `Q_PROPERTY`, `Q_INVOKABLE`, `QML_ELEMENT`, and `QML_SINGLETON`.
+- Use C++17 and existing Qt patterns: `QObject`, signals/slots, `Q_PROPERTY`, `Q_INVOKABLE` and `QML_ELEMENT`.
 - Use `m_` member names, `k`-prefixed anonymous-namespace constants, `#pragma once`, and one PascalCase class per source pair.
 - Signals are past-tense or `...Changed`; private session triggers are `onXxx`.
 - `Q_PROPERTY` uses `READ` plus `NOTIFY`; add `WRITE` only for mutable values and `CONSTANT` for owned models. Setters no-op and skip notification when unchanged.
