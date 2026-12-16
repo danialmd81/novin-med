@@ -29,7 +29,7 @@ podman run --rm -it \
   bash
 ```
 
-##
+## cross-build
 
 ```bash
 podman run --rm -it \
@@ -40,8 +40,19 @@ podman run --rm -it \
   bash
 
 rm -rf laserscanner/build/cross-build-deb10/
+/home/danial/qt6-rk-deb10/bin/qt-cmake -S laserscanner/ -B laserscanner/build/cross-build-deb10/ -DCMAKE_BUILD_TYPE=Release -DOpenCV_DIR=/home/danial/opencv-rk-deb10/lib/cmake/opencv4 -DBUILD_TESTING=OFF -DUSE_LOCAL_NOVIN_VISION=ON -DUSE_LOCAL_NOVIN_CORE=ON=ON -DUSE_LOCAL_NOVIN_UI=ON
+cmake --build laserscanner/build/cross-build-deb10
+```
 
-/home/danial/qt6-rk-deb10/bin/qt-cmake -S laserscanner/ -B laserscanner/build/cross-build-deb10/ -DCMAKE_BUILD_TYPE=Release -DOpenCV_DIR=/home/danial/opencv-rk-deb10/lib/cmake/opencv4
+```bash
+podman run --rm -it \
+  --network=host \
+  -v /home/danial:/home/danial \
+  -w /home/danial/Code/novin-med/projects/laserscanner/ \
+  rpi4-deb10-cross:latest \
+  bash
 
+rm -rf laserscanner/build/cross-build-deb10/
+/home/danial/qt6-rpi4-deb10/bin/qt-cmake -S laserscanner/ -B laserscanner/build/cross-build-deb10/ -DCMAKE_BUILD_TYPE=Release -DOpenCV_DIR=/home/danial/opencv-rpi4-deb10/lib/cmake/opencv4 -DBUILD_TESTING=OFF -DUSE_LOCAL_NOVIN_VISION=ON -DUSE_LOCAL_NOVIN_CORE=ON=ON -DUSE_LOCAL_NOVIN_UI=ON
 cmake --build laserscanner/build/cross-build-deb10
 ```
