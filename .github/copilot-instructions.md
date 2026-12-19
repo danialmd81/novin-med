@@ -2,7 +2,9 @@
 
 ## Repository shape
 
-This is a documentation archive and collection of independent projects; it has no root build or test command.
+This is a documentation archive plus a collection of independent Qt/C++ projects kept as Git submodules. The parent repository has no root `CMakeLists.txt`, no build, and no test command; always operate from the submodule you are changing. Verify submodule status (`git submodule status`) and make source commits inside the submodule — the parent pointer alone is not a source checkout. Preserve unrelated work in other submodules.
+
+Read the nearest local guide before editing: the project's `AGENTS.md`, README, `.github/copilot-instructions.md`, and applicable `.github/instructions/*.instructions.md`. Local guides take precedence over conventions from neighboring projects. The cross-project architecture overview is in [projects/docs/Architecture.md](../projects/docs/Architecture.md).
 
 Main project submodules:
 
@@ -11,24 +13,17 @@ Main project submodules:
 - `projects/hightesla-chair/`: RK3568 chair variant of the HIFEM application
 - `projects/laserscanner/`: Helix laser-scanner Qt application
 - `projects/ems-android/`: Android Qt/Bluetooth tablet application
+- `projects/4_keyboard/`, `projects/qtquickdesigner-components/`: standalone Qt examples/components
 
-Each submodule has separate Git history. Check submodule status and make source commits inside the submodule. Preserve unrelated work and do not treat the parent pointer alone as a source checkout.
+Each submodule has separate Git history; make source commits inside it rather than only bumping the parent pointer.
 
-Before changing a project, read its `AGENTS.md`, README, and applicable `.github/instructions/` files. The nearest local guide takes precedence over conventions from neighboring projects.
-
-No repository-wide formatter or linter is configured.
+No repository-wide formatter or linter is configured. `build/` directories, generated `docs/*.pdf`/`html/`, and `3rdparty/` trees are not source; do not edit them unless the task explicitly targets those outputs.
 
 ## Architecture
 
 ### Novin SDK
 
-`novin-sdk` contains three independent CMake packages:
-
-- `novin-core/` provides Qt, audio/ALSA, GPIO, serial/Modbus, rotary encoder, settings, Wi-Fi, and logging functionality; exports `NovinCore::Core`.
-- `novin-vision/` provides Qt/OpenCV camera workers; exports `NovinVision::Vision`.
-- `novin-ui/` provides the static `Novin.UI` QML module and exports `NovinUi::Ui`.
-
-Public library headers live under `include/novin/`; implementations live under `src/`. Core, vision, and UI are standalone. Public C++ SDK classes use `NOVIN_CORE_EXPORT` or `NOVIN_VISION_EXPORT`.
+`novin-sdk` has three independent CMake packages. `novin-core/` exports `NovinCore::Core` (Qt, audio/ALSA, GPIO, serial/Modbus, encoder, settings, Wi-Fi, logging); `novin-vision/` exports `NovinVision::Vision` (Qt/OpenCV camera workers); `novin-ui/` exports the static `Novin.UI` QML module (`NovinUi::Ui`). Public headers live under `*/include/novin/`, implementations under `*/src/`, and the packages do not depend on one another. Public C++ SDK classes use `NOVIN_CORE_EXPORT`/`NOVIN_VISION_EXPORT`.
 
 ### Treatment applications
 
@@ -40,9 +35,9 @@ HighTesla and Helix share this structure:
 - `src/main.cpp`: composition root for services, inter-controller wiring, image providers, and QML registration
 - `ui/`: QML presentation and navigation
 
-C++ is the ViewModel/domain/device layer. QML owns layouts, animation, presentation state, sounds, dialogs, and navigation. `main.cpp` is the composition root: controllers do not construct or directly call peer controllers.
+C++ is the ViewModel/domain/device layer. QML owns layouts, animation, presentation state, sounds, dialogs, and navigation. `main.cpp` is the composition root: controllers do not construct, hold, or call peer controllers; cross-domain connections are typed signal-to-member-slot connections there.
 
-`ActiveTreatmentSession` is the runtime source of truth. Controllers receive it through constructor injection and read it rather than caching protocol state. HighTesla models dual-channel treatment and independent/same-mode behavior. MCU `AppState` or telemetry confirms emission; local `Starting` state is not proof of emission. Helix keeps distance, temperature, camera, and laser interlocks in its safety/controller layer.
+`ActiveTreatmentSession` is the runtime source of truth. Controllers receive it through constructor injection and read it on demand; session signals are triggers, not cached state. Do not mirror session state in QML or controllers. HighTesla models dual-channel treatment and independent/same-mode behavior. MCU `AppState` or telemetry confirms emission; local `Starting` state is not proof of emission. Helix keeps distance, temperature, camera, and laser interlocks in its safety/controller layer, keeps `SafetyController` session-free, and uses the `HelixController(activeSession, gateway)` constructor order.
 
 ### Shared UI
 
@@ -105,8 +100,9 @@ ctest --test-dir projects/novin-sdk/novin-ui/build/Release \
 cd projects/hightesla/hightesla
 cmake -S . -B build/Release -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH=/path/to/Qt/6.2.4/gcc_64 \
-  -DHIGHTESLA_USE_LOCAL_NOVIN_CORE=ON \
+  -DCMAKE_PREFIX_PATH=<path-to-Qt-6.2.4> \
+  -DUSE_LOCAL_NOVIN_CORE=ON \
+  -DUSE_LOCAL_NOVIN_UI=ON \
   -DBUILD_TESTING=ON
 cmake --build build/Release
 ctest --test-dir build/Release --output-on-failure
@@ -119,7 +115,7 @@ ctest --test-dir projects/hightesla/hightesla/build/Release \
   -R '^TestHighTeslaController$' --output-on-failure
 ```
 
-Registered names include `TestHighTeslaGateway`, `TestHighTeslaController`, `TestActiveTreatmentSession`, `TestHighTeslaTypes`, `TestIndependentChannels`, and `TestCsvLogger`.
+Registered names include `TestHighTeslaGateway`, `TestHighTeslaController`, `TestActiveTreatmentSession`, `TestHighTeslaTypes`, `TestIndependentChannels`, `TestProtocolCatalogController`, `TestCsvLogger`, `TestFaultCatalog`, `TestSafetyControllerLink`, `TestSettingsController`, `TestTreatmentStateMachine`, and `TestTreatmentProgress`.
 
 ### HighTesla Chair
 
@@ -127,8 +123,8 @@ Registered names include `TestHighTeslaGateway`, `TestHighTeslaController`, `Tes
 cmake -S projects/hightesla-chair/hightesla-chair \
   -B projects/hightesla-chair/hightesla-chair/build/Release -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_PREFIX_PATH=/path/to/Qt/6.2.4/gcc_64 \
-  -DHIGHTESLA_USE_LOCAL_NOVIN_CORE=ON \
+  -DCMAKE_PREFIX_PATH=<path-to-Qt-6.2.4> \
+  -DUSE_LOCAL_NOVIN_CORE=ON \
   -DBUILD_TESTING=ON
 cmake --build projects/hightesla-chair/hightesla-chair/build/Release
 ctest --test-dir projects/hightesla-chair/hightesla-chair/build/Release --output-on-failure
@@ -158,9 +154,9 @@ Enable and run desktop tests:
 cmake -S projects/laserscanner/laserscanner \
   -B projects/laserscanner/laserscanner/build/Debug \
   -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON \
-  -DHELIX_USE_LOCAL_NOVIN_CORE=ON \
-  -DHELIX_USE_LOCAL_NOVIN_VISION=ON \
-  -DHELIX_USE_LOCAL_NOVIN_UI=ON
+  -DUSE_LOCAL_NOVIN_CORE=ON \
+  -DUSE_LOCAL_NOVIN_VISION=ON \
+  -DUSE_LOCAL_NOVIN_UI=ON
 cmake --build projects/laserscanner/laserscanner/build/Debug -j$(nproc)
 ctest --test-dir projects/laserscanner/laserscanner/build/Debug --output-on-failure
 ```
@@ -172,7 +168,7 @@ ctest --test-dir projects/laserscanner/laserscanner/build/Debug \
   -R '^test_safety_controller$' --output-on-failure
 ```
 
-Registered targets include `test_gateway_mock`, `test_active_session`, `test_safety_controller`, `test_helix_controller`, `test_protocol_catalog`, `test_navigation_controller`, `test_protocol_catalog_controller`, and `test_csv_logger`.
+Registered targets include `test_gateway_mock`, `test_active_session`, `test_device_preferences`, `test_safety_controller`, `test_emission_policy`, `test_domain_policies`, `test_safety_notifications`, `test_camera_controller`, `test_helix_controller`, `test_protocol_catalog`, `test_navigation_controller`, `test_protocol_catalog_controller`, and `test_csv_logger`.
 
 The standalone OpenCV/Qt smoke test is:
 
@@ -188,7 +184,7 @@ Camera scripts under `laserscanner/tests/camera/` require real devices and docum
 ### Other projects
 
 - `projects/4_keyboard/` is a standalone Qt 6 CMake/QML example.
-- `projects/ems-android/ems/` is the Qt 6 Android/Bluetooth CMake project.
+- `projects/ems-android/ems/` is the Qt 6 Android/Bluetooth CMake project. Configure from `ems/` with a separate build directory per Android ABI/Qt kit; there is no automated C++/QML test target yet (see `docs/Runbook.md`).
 - `projects/5_cross_compile/` contains toolchains and sysroots.
 - `projects/6_rk_image/` contains target image and deployment documentation.
 - Files under `laserscanner/3rdparty/`, `hightesla/3rdparty/`, and `hightesla-chair/3rdparty/` are vendored dependencies.
@@ -229,7 +225,17 @@ Camera scripts under `laserscanner/tests/camera/` require real devices and docum
 
 ### Tests
 
-- Configure application tests with `-DBUILD_TESTING=ON`.
-- HighTesla/Chair use `add_hightesla_test(...)` and composition mocks that mirror cross-controller wiring in `main.cpp`.
-- Helix registers tests in `laserscanner/tests/CMakeLists.txt` and uses `MockDeviceGatewayHelix.h`/`MockModbusClient.h`.
+- Configure application tests with `-DBUILD_TESTING=ON`; it defaults to `OFF`.
+- HighTesla/Chair use `add_hightesla_test(...)` and composition mocks that mirror `main.cpp`; Helix uses `add_helix_test(...)` in `laserscanner/tests/CMakeLists.txt` with `MockDeviceGatewayHelix.h`/`MockModbusClient.h`.
 - Test outcomes with signals and `QSignalSpy`; do not add tests that parse UI/QML source text or require real hardware.
+
+### Skills and TODO workflow
+
+Each active submodule keeps workflow skills closer to the code; read the local skill before acting rather than restating it here:
+
+- HighTesla: `.github/skills/todo-item/`, `.github/skills/toast-sync/` (its `AGENTS.md` names a `verify` skill that may be absent — then run the build/CTest/architecture greps from `AGENTS.md` directly)
+- HighTesla Chair: `.github/skills/verify/`, `.github/skills/toast-sync/`, `.github/skills/todo-item/`
+- Novin SDK: `.github/skills/novin-sdk-validation/`, `.github/skills/todo-item/`
+- Laserscanner: `.agents/skills/toast-sync/`, `.agents/skills/todo-item/` (its `AGENTS.md` names a verify skill that may be absent in some checkouts)
+
+Implement exactly one `docs/Todos.md` item per request: read its full wording and sub-bullets, follow the matching `AGENTS.md` and file-type instructions, add a desktop-safe test for behavior changes when a suite exists, verify with that project's build/CTest/architecture checks, then mark only that item `[x]` with a short `done:` note. Do not start a second item or mark one done if a required verify step failed, and never "loop until done" in one turn. UI-only todos use the application build plus a navigation/runtime check instead of a QML-source-text test. Keep `done:` notes short (about 100 characters per line) so they do not run into the next item, and stop and paste the exact error if the same verify step fails twice.
