@@ -1,0 +1,156 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Vazirmatn}[
+  Path = /usr/share/fonts/vazirmatn/,
+  UprightFont = Vazirmatn-Regular.ttf,
+  BoldFont = Vazirmatn-Bold.ttf,
+  ItalicFont = Vazirmatn-Regular.ttf,
+  BoldItalicFont = Vazirmatn-Bold.ttf,
+]
+
+\usepackage{xepersian}
+
+\usepackage[a4paper,margin=2cm,headheight=24pt]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{mdframed}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\settextfont{Vazirmatn}[
+  Path = /usr/share/fonts/vazirmatn/,
+  UprightFont = Vazirmatn-Regular.ttf,
+  BoldFont = Vazirmatn-Bold.ttf,
+  ItalicFont = Vazirmatn-Regular.ttf,
+  BoldItalicFont = Vazirmatn-Bold.ttf,
+]
+\setdigitfont{Vazirmatn}[
+  Path = /usr/share/fonts/vazirmatn/,
+  UprightFont = Vazirmatn-Regular.ttf,
+  BoldFont = Vazirmatn-Bold.ttf,
+  ItalicFont = Vazirmatn-Regular.ttf,
+  BoldItalicFont = Vazirmatn-Bold.ttf,
+]
+
+\definecolor{novinblue}{HTML}{1F4E79}
+\definecolor{novinlight}{HTML}{EAF1F8}
+\definecolor{novingray}{HTML}{4A4A4A}
+
+\titleformat{\section}{\Large\bfseries\color{novinblue}}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{novinblue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\fancyhead[R]{\small\color{novingray}پیشنهاد پروپوزال}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{
+  pdftitle={پیشنهاد پروپوزال},
+  pdfsubject={پروپوزال امریه},
+  pdfcreator={XeLaTeX}
+}
+
+\setlist[itemize]{label=\textbullet, rightmargin=1.5em, itemsep=0.25em, topsep=0.3em}
+
+\mdfdefinestyle{titlebox}{
+  backgroundcolor=novinblue,
+  linecolor=novinblue,
+  linewidth=0pt,
+  innertopmargin=12pt,
+  innerbottommargin=12pt,
+  innerleftmargin=12pt,
+  innerrightmargin=12pt,
+  roundcorner=4pt
+}
+
+
+\begin{document}
+
+\begin{mdframed}[style=titlebox]
+  \centering
+  {\color{white}\huge\bfseries پیشنهاد پروپوزال}\\[0.6em]
+  {\color{white}\large گزینه‌های پیشنهادی برای انتخاب نهایی پروپوزال}\\[0.4em]
+  {\color{white}\small تاریخ: \today}
+\end{mdframed}
+
+\vspace{0.5em}
+
+\section{پلتفرم شبیه‌سازی و تست تعاملی دستگاه‌ها {\newline\normalsize\mdseries\LR{(Digital Twin / HIL-Lite Simulator)}}}
+
+\begin{itemize}
+  \item \textbf{مسئله:} وابستگی تیم نرم‌افزار و QA به سخت‌افزار واقعی باعث کندی توسعه و دشواری تست شرایط خطای بحرانی (مثل نویز ارتباطی، قطع کابل یا داده خارج از محدوده سنسور) می‌شود.
+  \item \textbf{راه‌حل:} ساخت یک شبیه‌ساز سبک پروتکل‌های ارتباطی (سریال/Modbus/GPIO مجازی) با قابلیت تعریف سناریو، تزریق خطا \LR{(Fault Injection)} و ضبط و بازپخش \LR{(Record \& Replay)} لاگ‌های دستگاه.
+  \item \textbf{آورده برای شرکت:}
+        \begin{itemize}
+          \item امکان توسعه و تست بخش عمده نرم‌افزار بدون نیاز به برد فیزیکی
+          \item افزایش پوشش تست‌های رگرسیون و کاهش زمان بازتولید باگ‌های سخت‌افزاری
+        \end{itemize}
+  \item \textbf{خروجی قابل‌تحویل:} موتور شبیه‌ساز، مجموعه سناریوهای تست خودکار و گزارش Pass/Fail پیش از هر \LR{Release}.
+\end{itemize}
+
+\section{ارزیابی و کالیبراسیون بینایی/سنسور {\newline\normalsize\mdseries\LR{(Vision \& Sensor Calibration Bench)}}}
+
+\begin{itemize}
+  \item \textbf{مسئله:} کالیبراسیون دستی و چشمی دوربین‌ها و سنسورها مستعد خطای اپراتور، تفاوت بین دستگاه‌های تولیدی و نبود تاریخچه دقیق کنترل کیفیت است.
+  \item \textbf{راه‌حل:} پیاده‌سازی یک چارچوب خودکار/نیمه‌خودکار برای دریافت فریم یا داده خام، محاسبه متریک‌های عددی (وضوح، اعوجاج، هم‌ترازی، نویز و انحراف)، ذخیره پروفایل‌های نسخه‌گذاری‌شده به ازای شماره سریال هر دستگاه و تولید گزارش انطباق.
+  \item \textbf{آورده برای شرکت:}
+        \begin{itemize}
+          \item کاهش زمان کالیبراسیون و یکسان‌سازی کیفیت بین اپراتورها
+          \item ایجاد سابقه قابل‌ممیزی \LR{(Traceability)} برای واحد کنترل کیفیت و استانداردهای پزشکی
+        \end{itemize}
+  \item \textbf{خروجی قابل‌تحویل:} ابزار کالیبراسیون، بانک پروفایل‌های نسخه‌گذاری‌شده و خروجی گزارش خودکار تایید/رد.
+\end{itemize}
+
+\section{دستیار مهندسی مبتنی بر کد و مستندات داخلی با گیت‌های راستی‌آزمایی {\newline\normalsize\mdseries\LR{(Verified Engineering Agent)}}}
+
+\begin{itemize}
+  \item \textbf{مسئله:} استفاده آزاد از ابزارهای هوش مصنوعی در کدبیس صنعتی اغلب باعث تولید کد غیراستاندارد، مغایرت با پروتکل‌های داخلی یا اضافه‌کاری \LR{(Over-engineering)} می‌شود.
+  \item \textbf{راه‌حل:} طراحی یک هارنس کنترل‌شده متصل به مستندات معتبر شرکت (\LR{RAG} محدود و هدفمند)، ابزارهای کدبیس \LR{(MCP)} و گیت‌های راستی‌آزمایی خودکار (بیلد، تست واحد، لینتر و کنترل اندازه تغییر/\LR{Diff}).
+  \item \textbf{آورده برای شرکت:}
+        \begin{itemize}
+          \item تسریع انجام تسک‌های تکراری و انطباق سریع‌تر کدهای جدید با مستندات فنی شرکت
+          \item کاهش ریسک خطای انسانی در پیاده‌سازی یا اصلاح ماژول‌ها
+        \end{itemize}
+  \item \textbf{خروجی قابل‌تحویل:} هارنس عملیاتی روی یک دامنه مشخص، بنچمارک داخلی روی ۱۵ تا ۲۰ تسک واقعی مخزن و گزارش مقایسه نرخ موفقیت و زمان اجرا.
+\end{itemize}
+
+\section{ پروفایلینگ و پایش ردپای منابع روی بردهای هدف {\newline\normalsize\mdseries\LR{(Embedded Telemetry \& Footprint Profiler)}}}
+
+\begin{itemize}
+  \item \textbf{مسئله:} مشکلاتی مثل نشت حافظه، افت نرخ فریم یا افزایش تأخیر معمولاً دیر و در مراحل پایانی روی سخت‌افزار محدود شناسایی می‌شوند.
+  \item \textbf{راه‌حل:} پیاده‌سازی یک عامل سبک جمع‌آوری داده در کنار برنامه اصلی روی تارگت‌های ARM، تعریف سناریوهای ثابت بارگذاری \LR{(Benchmark Runs)} و مقایسه خودکار مصرف منابع بین نسخه‌های مختلف نرم‌افزار.
+  \item \textbf{آورده برای شرکت:}
+        \begin{itemize}
+          \item شناسایی زودهنگام گلوگاه‌ها و رگرسیون‌های عملکردی قبل از رسیدن به مشتری
+          \item کاهش ریسک انتشار نسخه‌های ناپایدار روی بردهای با منابع محدود
+        \end{itemize}
+  \item \textbf{خروجی قابل‌تحویل:} ابزار پروفایلر با سربار مشخص، گزارش مقایسه‌ای بین Releaseها و ادغام آن در چرخه کنترل کیفیت/CI.
+\end{itemize}
+
+\section{جمع‌بندی برای تصمیم‌گیری سریع}
+
+\begin{center}
+  \begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}p{2.8cm} >{\raggedleft\arraybackslash}X >{\raggedleft\arraybackslash}p{3.6cm} >{\raggedleft\arraybackslash}p{1.8cm}}
+    \toprule
+    \textbf{گزینه}              & \textbf{تمرکز اصلی}            & \textbf{ارزش تجاری مستقیم}                & \textbf{سطح ریسک اجرا} \\
+    \midrule
+    ۱. شبیه‌ساز دستگاه           & تست و توسعه بدون سخت‌افزار      & بسیار بالا (تسریع تیم نرم‌افزار و \LR{QA}) & متوسط                  \\
+    \midrule
+    ۲. کالیبراسیون بینایی/سنسور & کنترل کیفیت و خط تولید         & بالا (استانداردسازی و ممیزی‌پذیری)         & کم                     \\
+    \midrule
+    ۳. ایجنت با گیت راستی‌آزمایی & بهره‌وری تیم توسعه با AI        & متوسط تا بالا (نوآورانه و آینده‌نگر)       & متوسط                  \\
+    \midrule
+    ۴. پروفایلر منابع تارگت     & پایداری و کارایی روی برد نهایی & بالا (کاهش رگرسیون عملکردی)               & کم                     \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\end{document}
