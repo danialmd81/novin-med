@@ -236,6 +236,12 @@ Each active submodule keeps workflow skills closer to the code; read the local s
 - HighTesla: `.github/skills/todo-item/`, `.github/skills/toast-sync/` (its `AGENTS.md` names a `verify` skill that may be absent — then run the build/CTest/architecture greps from `AGENTS.md` directly)
 - HighTesla Chair: `.github/skills/verify/`, `.github/skills/toast-sync/`, `.github/skills/todo-item/`
 - Novin SDK: `.github/skills/novin-sdk-validation/`, `.github/skills/todo-item/`
-- Laserscanner: `.agents/skills/toast-sync/`, `.agents/skills/todo-item/` (its `AGENTS.md` names a verify skill that may be absent in some checkouts)
+- Laserscanner: `.github/skills/toast-sync/`, `.github/skills/todo-item/` (its `AGENTS.md` names a verify skill that may be absent in some checkouts)
 
 Implement exactly one `docs/Todos.md` item per request: read its full wording and sub-bullets, follow the matching `AGENTS.md` and file-type instructions, add a desktop-safe test for behavior changes when a suite exists, verify with that project's build/CTest/architecture checks, then mark only that item `[x]` with a short `done:` note. Do not start a second item or mark one done if a required verify step failed, and never "loop until done" in one turn. UI-only todos use the application build plus a navigation/runtime check instead of a QML-source-text test. Keep `done:` notes short (about 100 characters per line) so they do not run into the next item, and stop and paste the exact error if the same verify step fails twice.
+
+## Design sheets
+
+`novin-sdk`, `hightesla`, `hightesla-chair`, `laserscanner` and `ems-android` each keep per-layer
+design sheets in `docs/design/`. Update them in the same change as the code, following the rule in
+that project's `AGENTS.md`.

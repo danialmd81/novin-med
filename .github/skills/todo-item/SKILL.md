@@ -37,7 +37,7 @@ Local `todo-item` and verification skills:
 - HighTesla: `.github/skills/todo-item/SKILL.md`, `.github/skills/toast-sync/SKILL.md`; `AGENTS.md` names `.github/skills/verify/SKILL.md`, which may be absent — if absent, run the build, CTest, and architecture greps described in `AGENTS.md` directly.
 - HighTesla Chair: `.github/skills/todo-item/SKILL.md`, `.github/skills/verify/SKILL.md`, `.github/skills/toast-sync/SKILL.md`
 - Novin SDK: `.github/skills/todo-item/SKILL.md`, `.github/skills/novin-sdk-validation/SKILL.md`
-- Laserscanner: `.agents/skills/todo-item/SKILL.md`, `.agents/skills/toast-sync/SKILL.md`; its `AGENTS.md` references `.agents/skills/verify/SKILL.md`, which may be absent — if absent, run the build/CTest/architecture checks described in `AGENTS.md` directly.
+- Laserscanner: `.github/skills/todo-item/SKILL.md`, `.github/skills/toast-sync/SKILL.md`; its `AGENTS.md` references `.github/skills/verify/SKILL.md`, which may be absent — if absent, run the build/CTest/architecture checks described in `AGENTS.md` directly.
 - EMS Android: no local todo-item skill yet; follow its `AGENTS.md` and `docs/Runbook.md`.
 
 Where a local skill exists for the project, follow it; this skill adds cross-project routing and the shared rules below.
@@ -90,3 +90,10 @@ Reply with links to the changed files and the verification result per step. Stat
 - Every required verification step passed, or the blocking failure was reported and the item was left unchecked.
 - Unselected todo items and unrelated files remain unchanged.
 - Hardware or runtime behavior is not claimed as verified unless it was actually exercised.
+
+## Design sheets
+
+Every main project keeps `docs/design/` (`README`, `control`, `data`, `domain`, `hardware`, `ui`).
+When the item changes classes, responsibilities or flows, update the matching sheet and run the
+project's `design-check.py` in `.github/checks/`. A
+failure blocks completion.
