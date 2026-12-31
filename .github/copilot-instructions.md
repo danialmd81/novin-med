@@ -242,6 +242,6 @@ Implement exactly one `docs/Todos.md` item per request: read its full wording an
 
 ## Design sheets
 
-`novin-sdk`, `hightesla`, `hightesla-chair`, `laserscanner` and `ems-android` each keep per-layer
-design sheets in `docs/design/`. Update them in the same change as the code, following the rule in
+`novin-sdk`, `hightesla`, `hightesla-chair`, `laserscanner` and `ems-android` each keep
+design sheets in `docs/design/` (per layer in device projects, per package in `novin-sdk`). Update them in the same change as the code, following the rule in
 that project's `AGENTS.md`.

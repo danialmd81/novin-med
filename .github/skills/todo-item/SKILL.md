@@ -93,7 +93,8 @@ Reply with links to the changed files and the verification result per step. Stat
 
 ## Design sheets
 
-Every main project keeps `docs/design/` (`README`, `control`, `data`, `domain`, `hardware`, `ui`).
+Every main project keeps `docs/design/`. Device projects use `README`, `control`, `data`, `domain`,
+`hardware`, `ui`; Novin SDK uses one sheet per package or `novin-core` folder.
 When the item changes classes, responsibilities or flows, update the matching sheet and run the
 project's `design-check.py` in `.github/checks/`. A
 failure blocks completion.
